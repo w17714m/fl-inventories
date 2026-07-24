@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Upload{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Subir imagen de producto</h1>
+<form id="uploadForm" class="card shadow-sm p-4 col-lg-7">
+  <div class="mb-3">
+    <label class="form-label">SKU</label>
+    <input class="form-control" name="sku" value="{{ sku }}" required minlength="3">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Notas</label>
+    <input class="form-control" name="notes">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Imagen</label>
+    <input class="form-control" type="file" name="image" accept=".png,.jpg,.jpeg,.webp" required>
+  </div>
+  <button class="btn btn-primary" type="submit">Subir</button>
+  <pre id="uploadResult" class="mt-3 small bg-dark text-white p-3 rounded d-none"></pre>
+</form>
+{% endblock %}

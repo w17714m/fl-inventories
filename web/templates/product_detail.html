@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card shadow-sm p-4">
+      <div class="d-flex justify-content-between align-items-start">
+        <h1 class="h3">{{ product.name }}</h1>
+        <button class="btn btn-sm btn-outline-secondary" type="button" id="btnReloadProduct" data-product-id="{{ product.id }}">Recargar API</button>
+      </div>
+      <dl class="row mb-0" id="productDetail">
+        <dt class="col-sm-3">SKU</dt><dd class="col-sm-9" data-field="sku">{{ product.sku }}</dd>
+        <dt class="col-sm-3">Cantidad</dt><dd class="col-sm-9" data-field="quantity">{{ product.quantity }}</dd>
+        <dt class="col-sm-3">Precio</dt><dd class="col-sm-9" data-field="unit_price">{{ '%.2f'|format(product.unit_price) }}</dd>
+        <dt class="col-sm-3">Categoria</dt><dd class="col-sm-9" data-field="category">{{ product.category }}</dd>
+        <dt class="col-sm-3">Activo</dt><dd class="col-sm-9" data-field="is_active">{% if product.is_active %}Si{% else %}No{% endif %}</dd>
+        <dt class="col-sm-3">Imagen</dt>
+        <dd class="col-sm-9" data-field="image">
+          {% if product.image_filename %}
+          <a href="/api/uploads/files/{{ product.image_filename }}">{{ product.image_filename }}</a>
+          <div class="mt-2">
+            <img src="/api/uploads/files/{{ product.image_filename }}" alt="{{ product.sku }}" class="img-fluid rounded border" style="max-height:180px;">
+          </div>
+          {% else %}
+          Sin imagen
+          {% endif %}
+        </dd>
+        <dt class="col-sm-3">Descripcion</dt><dd class="col-sm-9" data-field="description">{{ product.description or '-' }}</dd>
+      </dl>
+      <div class="mt-3 d-flex flex-wrap gap-2">
+        <a class="btn btn-outline-secondary" href="/">Volver</a>
+        <a class="btn btn-outline-primary" href="/ui/products/{{ product.id }}/edit">Editar</a>
+        <a class="btn btn-outline-primary" href="/ui/upload?sku={{ product.sku }}">Subir imagen</a>
+        <button class="btn btn-outline-secondary" type="button" data-export>Exportar</button>
+        <button class="btn btn-outline-danger" data-delete-id="{{ product.id }}">Borrar</button>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <form id="adjustStockForm" class="card shadow-sm p-4" data-product-id="{{ product.id }}">
+      <h2 class="h5">Ajustar stock</h2>
+      <div class="mb-3">
+        <label class="form-label">Delta</label>
+        <input class="form-control" type="number" name="delta" value="1" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Motivo</label>
+        <input class="form-control" name="reason" value="ajuste-ui" required minlength="1">
+      </div>
+      <button class="btn btn-primary" type="submit">Ajustar (202)</button>
+      <a class="btn btn-link" href="/ui/ws">Ver eventos WS</a>
+      <pre id="adjustResult" class="mt-3 small bg-dark text-white p-3 rounded d-none"></pre>
+    </form>
+  </div>
+</div>
+{% endblock %}

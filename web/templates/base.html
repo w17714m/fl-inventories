@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="api-key" content="{{ api_key }}">
+    <title>{% block title %}{{ app_title }}{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/app.css" rel="stylesheet">
+  </head>
+  <body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-slate border-bottom mb-4">
+      <div class="container">
+        <a class="navbar-brand fw-semibold" href="/">Inventory</a>
+        <div class="navbar-nav ms-auto flex-row gap-3 align-items-center">
+          <a class="nav-link text-white" href="/">Listado</a>
+          <a class="nav-link text-white" href="/ui/products/new">Nuevo</a>
+          <a class="nav-link text-white" href="/ui/upload">Upload</a>
+          <a class="nav-link text-white" href="/ui/ws">WebSocket</a>
+          <button id="btnHealth" class="btn btn-sm btn-outline-light" type="button">Health</button>
+          <button id="btnExportNav" class="btn btn-sm btn-outline-light" type="button" data-export>Export</button>
+        </div>
+      </div>
+    </nav>
+    <main class="container pb-5">
+      <pre id="globalResult" class="small bg-dark text-white p-3 rounded d-none"></pre>
+      {% block content %}{% endblock %}
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

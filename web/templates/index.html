@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Inventario{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Productos</h1>
+  <div class="d-flex gap-2">
+    <button class="btn btn-outline-secondary" type="button" id="btnRefreshApi">Refrescar via API</button>
+    <button class="btn btn-outline-secondary" type="button" data-export>Exportar CSV</button>
+    <a class="btn btn-primary" href="/ui/products/new">Nuevo producto</a>
+  </div>
+</div>
+
+<form id="filterForm" class="card shadow-sm p-3 mb-3" method="get" action="/">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label">Buscar</label>
+      <input class="form-control" name="q" value="{{ filters.q }}" placeholder="SKU o nombre">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Categoria</label>
+      <input class="form-control" name="category" value="{{ filters.category }}">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Min qty</label>
+      <input class="form-control" type="number" min="0" name="min_qty" value="{{ filters.min_qty }}">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Max qty</label>
+      <input class="form-control" type="number" min="0" name="max_qty" value="{{ filters.max_qty }}">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Activo</label>
+      <select class="form-select" name="is_active">
+        <option value="" {% if not filters.is_active %}selected{% endif %}>Todos</option>
+        <option value="true" {% if filters.is_active == 'true' %}selected{% endif %}>Si</option>
+        <option value="false" {% if filters.is_active == 'false' %}selected{% endif %}>No</option>
+      </select>
+    </div>
+    <div class="col-md-1">
+      <button class="btn btn-secondary w-100" type="submit">Filtrar</button>
+    </div>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle" id="productsTable">
+      <thead class="table-light">
+        <tr>
+          <th>SKU</th>
+          <th>Nombre</th>
+          <th>Categoria</th>
+          <th>Cantidad</th>
+          <th>Precio</th>
+          <th>Activo</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="productsBody">
+        {% for p in products %}
+        <tr data-product-row>
+          <td>{{ p.sku }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.category }}</td>
+          <td>{{ p.quantity }}</td>
+          <td>{{ '%.2f'|format(p.unit_price) }}</td>
+          <td>{% if p.is_active %}Si{% else %}No{% endif %}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-secondary" href="/ui/products/{{ p.id }}">Ver</a>
+            <a class="btn btn-sm btn-outline-primary" href="/ui/products/{{ p.id }}/edit">Editar</a>
+            <button class="btn btn-sm btn-outline-danger" data-delete-id="{{ p.id }}">Borrar</button>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">Sin productos</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
